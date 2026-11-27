@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Urban Homestead Guide: Homeowner Edition</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg: #F2F4EE;
+  --ink: #1D2A22;
+  --muted: #55645A;
+  --line: #D3DACB;
+  --leaf: #2E6B45;
+  --beet: #9C2850;
+  --beet-ink: #FFFFFF;
+  --soft: #E6EBDF;
+  --head: "Bricolage Grotesque", "Avenir Next", "Trebuchet MS", system-ui, sans-serif;
+  --body: "Figtree", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  color-scheme: light;
+  box-sizing: border-box;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #121A15; --ink: #E6EBE2; --muted: #9DAA9F; --line: #2B382F;
+    --leaf: #6DBB88; --beet: #E0709A; --beet-ink: #1A0B12; --soft: #1B261F;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #121A15; --ink: #E6EBE2; --muted: #9DAA9F; --line: #2B382F;
+  --leaf: #6DBB88; --beet: #E0709A; --beet-ink: #1A0B12; --soft: #1B261F;
+  color-scheme: dark;
+}
+html { scroll-padding-top: env(safe-area-inset-top, 0px); height: auto; }
+*, *::before, *::after { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--bg); color: var(--ink);
+  font-family: var(--body); font-size: 17px; line-height: 1.55;
+  -webkit-text-size-adjust: 100%;
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  background: var(--bg); z-index: 10;
+}
+.wrap { max-width: 760px; margin: 0 auto; padding: 0 20px; }
+header { padding: 36px 0 22px; }
+h1 {
+  font-family: var(--head); font-weight: 700; font-size: clamp(2rem, 8vw, 3.1rem);
+  line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 12px;
+}
+.lede { color: var(--muted); margin: 0 0 22px; max-width: 54ch; }
+.overall { display: flex; align-items: center; gap: 14px; }
+.bar { flex: 1; height: 10px; background: var(--soft); border-radius: 999px; overflow: hidden; border: 1px solid var(--line); }
+.bar > i { display: block; height: 100%; width: 0; background: var(--beet); transition: width .35s ease; }
+.overall b { font-family: var(--head); font-size: 1.05rem; white-space: nowrap; }
+.tabbar { position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20; background: var(--bg); border-bottom: 1px solid var(--line); }
+.tabs { display: flex; gap: 8px; overflow-x: auto; padding: 12px 20px; scrollbar-width: none; max-width: 760px; margin: 0 auto; }
+.tabs::-webkit-scrollbar { display: none; }
+.tab {
+  flex: 0 0 auto; font: 600 0.95rem var(--body); color: var(--ink);
+  background: transparent; border: 1.5px solid var(--line); border-radius: 999px;
+  padding: 9px 15px; cursor: pointer; display: flex; gap: 8px; align-items: center; min-height: 44px;
+}
+.tab small { font: 500 0.78rem var(--body); color: var(--muted); }
+.tab[aria-selected="true"] { background: var(--beet); border-color: var(--beet); color: var(--beet-ink); }
+.tab[aria-selected="true"] small { color: var(--beet-ink); opacity: .85; }
+.tab.done:not([aria-selected="true"]) { border-color: var(--leaf); }
+.tab:focus-visible, button:focus-visible, .item input:focus-visible + .box { outline: 3px solid var(--leaf); outline-offset: 2px; }
+main { padding: 28px 0 80px; }
+.panel[hidden] { display: none; }
+.panel h2 { font-family: var(--head); font-size: clamp(1.6rem, 6vw, 2.2rem); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 10px; }
+.intro { color: var(--muted); margin: 0 0 8px; max-width: 58ch; }
+.sec { margin-top: 34px; }
+.sec-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 2px solid var(--ink); padding-bottom: 6px; }
+.sec h3 { font-family: var(--head); font-size: 1.25rem; margin: 0; line-height: 1.2; }
+.count { font-size: 0.85rem; color: var(--muted); white-space: nowrap; }
+.sec.complete .count { color: var(--leaf); font-weight: 600; }
+.note { margin: 14px 0 4px; padding: 2px 0 2px 14px; border-left: 4px solid var(--leaf); color: var(--muted); font-size: 0.95rem; max-width: 60ch; }
+ul.list { list-style: none; margin: 0; padding: 0; }
+.item { border-bottom: 1px solid var(--line); }
+.item label { display: flex; gap: 14px; padding: 13px 2px; cursor: pointer; align-items: flex-start; }
+.item input { position: absolute; opacity: 0; width: 0; height: 0; }
+.box { flex: 0 0 auto; width: 26px; height: 26px; margin-top: 1px; border: 2px solid var(--muted); border-radius: 7px; display: grid; place-items: center; transition: background .15s, border-color .15s; }
+.box svg { width: 16px; height: 16px; stroke: var(--bg); stroke-width: 3; fill: none; stroke-linecap: round; stroke-linejoin: round; opacity: 0; }
+.item input:checked + .box { background: var(--leaf); border-color: var(--leaf); }
+.item input:checked + .box svg { opacity: 1; }
+.txt { display: block; }
+.txt b { font-weight: 600; display: block; }
+.txt span { display: block; color: var(--muted); font-size: 0.93rem; margin-top: 1px; }
+.item input:checked ~ .txt b { color: var(--muted); text-decoration: line-through; text-decoration-thickness: 1.5px; }
+.panel-foot { margin-top: 30px; }
+.clear { font: 600 0.9rem var(--body); color: var(--muted); background: none; border: 1.5px solid var(--line); border-radius: 10px; padding: 10px 14px; cursor: pointer; min-height: 44px; }
+.clear.armed { color: var(--beet); border-color: var(--beet); }
+footer.fine { color: var(--muted); font-size: 0.85rem; padding: 24px 0 40px; border-top: 1px solid var(--line); }
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <h1>Urban Homestead Guide: Homeowner Edition</h1>
+    <p class="lede">For people who own a house on a city or suburban lot. You can build permanent beds, plant trees, upgrade the house itself, and keep animals where local rules allow. Tick items off as you go; progress saves on this device.</p>
+    <div class="overall" aria-live="polite">
+      <div class="bar" role="progressbar" aria-label="Overall progress" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i id="overallFill"></i></div>
+      <b id="overallText">0 of 0</b>
+    </div>
+  </header>
+</div>
+<div class="tabbar"><div class="tabs" id="tabs" role="tablist" aria-label="Guide sections"></div></div>
+<div class="wrap"><main id="panels"></main>
+  <footer class="fine">General guidance only. Codes, permits, climate, and incentives vary by location. Confirm with your city, utility, and licensed trades before building, wiring, plumbing, keeping animals, or canning.</footer>
+</div>
+
+<script>
+var TABS = [
+{ id: "start", label: "Start here",
+  intro: "Owning gives you the freedom to make long-term changes. The trick is to learn your lot first, then build in phases so each step pays off before the next.",
+  sections: [
+  { title: "Survey your property",
+    items: [
+    ["Get or draw a scaled site plan", "Mark the house, fences, trees, paths, utilities, and property lines. Graph paper is fine."],
+    ["Map sun through the seasons", "Note shade patterns at 9 am, noon, and 3 pm in spring and summer; vegetables want 6 or more hours of direct sun."],
+    ["Locate utilities before any digging", "In the US, call 811 a few days ahead; other countries have similar services."],
+    ["Note slopes and drainage", "Watch where water flows and pools after heavy rain."],
+    ["Check microclimates", "South-facing walls are warmer; low corners hold frost and cold air."],
+    ["Identify existing assets", "Mature trees, fruit trees, a sunny lawn, a shed, a garage, or a basement you can repurpose."],
+    ["Check soil", "Do a lead and nutrient test (see Soil tab) before planting food near old buildings or roads."]
+  ]},
+  { title: "Plan by zones", note: "Put what you touch most often closest to the kitchen door, and what you visit rarely farther away.",
+    items: [
+    ["Zone 1: Kitchen door", "Herbs, salad greens, a few containers, a compost caddy."],
+    ["Zone 2: Main beds and coop", "Vegetable beds, small fruits, chickens, and a rain barrel."],
+    ["Zone 3: Back or side areas", "Fruit trees, berries, bees, a compost bay, and storage."],
+    ["Zone 4: Wild edge", "Native plants for pollinators and habitat, and room for future ideas."],
+    ["Check access", "Paths wide enough for a wheelbarrow, and room to move compost and mulch."]
+  ]},
+  { title: "Phase your first 3 years", note: "Spend the first year learning and fixing basics. Large purchases such as solar or greenhouses are easier once you know how you actually use the space.",
+    items: [
+    ["Year 1: Baseline", "Energy audit, soil test, 2 to 4 raised beds, composting, and rain barrels."],
+    ["Year 1: Plant long-term crops early", "Berries, asparagus, rhubarb, and a few dwarf fruit trees take years to bear."],
+    ["Year 2: Expand and add systems", "Orchard, drip irrigation, cold frames, and possibly hens or bees."],
+    ["Year 2: Improve the house", "Air sealing, insulation, and appliance upgrades."],
+    ["Year 3: Larger projects", "Greenhouse, solar, a bigger rain system, or a root cellar."],
+    ["Keep a journal", "Record planting dates, harvests, costs, and lessons."]
+  ]}
+]},
+
+{ id: "yard", label: "Yard & beds",
+  intro: "A typical city lot can produce a lot of food if you use sun-drenched areas and convert a share of lawn.",
+  sections: [
+  { title: "Choose your bed system",
+    items: [
+    ["Raised beds", "Quick to build, good drainage, and a safe option on poor or contaminated soil. Keep them 4 ft wide so you can reach the middle."],
+    ["In-ground beds", "Cheapest option on healthy soil; use no-dig methods to protect soil life."],
+    ["Keyhole or wide-row beds", "Save path space and make the most of small yards."],
+    ["Lawn conversion", "Sheet mulch: cardboard, then 4 to 6 in of compost and wood chips."],
+    ["Front yard edible landscaping", "Where allowed, mix kale, herbs, and flowers with ornamentals."],
+    ["Wide, firm paths", "Wood chips or gravel at least 18 to 24 in wide, 3 ft for wheelbarrow routes."]
+  ]},
+  { title: "Build and set up",
+    items: [
+    ["Pick untreated or rot-resistant lumber", "Cedar, redwood, or untreated pine; avoid old railroad ties and pressure-treated wood of unknown type."],
+    ["Aim for 10 to 12 in depth", "Deeper if built over poor soil or hardpan."],
+    ["Line the base with cardboard", "Suppresses weeds and breaks down."],
+    ["Fill with a quality soil blend", "Roughly equal parts topsoil, compost, and aeration material is a common starting recipe."],
+    ["Install drip lines and a timer", "Saves water and time."],
+    ["Add trellises and supports", "Cattle panels and sturdy posts for tomatoes, beans, cucumbers, and squash."],
+    ["Fence against pests", "Rabbits, deer, and dogs may need fencing 2 to 8 ft depending on the pest."]
+  ]},
+  { title: "Season extenders",
+    note: "Check permit and setback rules for greenhouses and larger structures before you build.",
+    items: [
+    ["Cold frames", "A box with a clear lid extends the season by weeks."],
+    ["Low tunnels and row covers", "Hoops with fabric or plastic protect against frost and insects."],
+    ["Greenhouse or high tunnel", "Start small; vent for summer heat."],
+    ["Shade cloth", "Protects lettuce and greens in summer."],
+    ["Wind barriers", "Hedges or fences cut drying winds."]
+  ]},
+  { title: "Choose reliable crops",
+    items: [
+    ["High-yield staples", "Potatoes, winter squash, beans, onions, and garlic."],
+    ["Fast greens", "Lettuce, kale, chard, and spinach."],
+    ["Preserving crops", "Tomatoes, cucumbers, peppers, cabbage, and beets."],
+    ["Perennial vegetables", "Asparagus, rhubarb, sorrel, and Jerusalem artichoke (can spread)."],
+    ["Rotate plant families", "Move tomatoes, brassicas, and legumes to a new bed each year."],
+    ["Grow what you actually eat", "Track which crops get used and which get wasted."]
+  ]}
+]},
+
+{ id: "orchard", label: "Orchard & perennials",
+  intro: "Perennial food plants are the homesteader’s best investment. They keep producing for decades with little labor.",
+  sections: [
+  { title: "Fruit trees",
+    items: [
+    ["Check your hardiness zone and chill hours", "Pick varieties suited to your winters."],
+    ["Choose dwarf or semi-dwarf rootstocks", "Dwarf trees fit 8 to 10 ft spacing; semi-dwarf need about 12 to 15 ft."],
+    ["Check pollination needs", "Many apples, pears, and plums need a compatible partner nearby (yours or a neighbor’s)."],
+    ["Plant bare-root in the dormant season", "Cheaper and easier to establish than potted trees."],
+    ["Mulch, water, and protect the trunk", "Keep mulch away from the bark; use guards against rodents."],
+    ["Learn to prune", "Take a class or find a mentor; prune in late winter for most trees."],
+    ["Consider espalier or cordon", "Trains trees flat along a fence or wall in tight spaces."],
+    ["Choose disease-resistant varieties", "Reduces sprays and losses."]
+  ]},
+  { title: "Berries and vines",
+    items: [
+    ["Blueberries", "Need acidic soil (pH 4.5 to 5.5); grow in amended beds or large containers."],
+    ["Raspberries and blackberries", "Install a trellis and thin canes each year."],
+    ["Strawberries", "Plant in a dedicated bed and replace plants every few years."],
+    ["Grapes", "Need strong support, full sun, and annual pruning."],
+    ["Currants, gooseberries, and elderberry", "Tolerant of partial shade."],
+    ["Hardy kiwi or other vines", "Train over a pergola or fence."]
+  ]},
+  { title: "Perennial veg, herbs, and habitat",
+    items: [
+    ["Asparagus", "Wait 2 to 3 years for a good harvest; beds can last 15 or more years."],
+    ["Rhubarb", "Harvest stalks only; leaves are toxic."],
+    ["Perennial herbs", "Thyme, sage, oregano, chives, and lavender."],
+    ["Native pollinator plants", "Plant flowers that bloom in succession from spring to fall."],
+    ["Use guild plantings", "Group nitrogen fixers, groundcovers, and flowers around trees."],
+    ["Add a hedgerow", "Edible or native shrubs offer privacy, food, and bird habitat."]
+  ]}
+]},
+
+{ id: "soil", label: "Compost & soil",
+  intro: "With a yard, you can build soil at scale: compost bins, leaf mold, mulch, and cover crops.",
+  sections: [
+  { title: "Test and improve soil",
+    note: "Older urban lots can contain lead from paint and past gasoline use. Test before growing food, especially near the foundation, fences, and roads.",
+    items: [
+    ["Send soil for lead and nutrient testing", "Many cooperative extension offices or university labs offer affordable tests."],
+    ["Follow lab recommendations", "Use results to guide amendments, not guesswork."],
+    ["Use raised beds with clean soil where results are elevated", "Keep food crops away from drip lines of painted houses."],
+    ["Add compost yearly", "About 1 to 2 in on top of beds each spring or fall."],
+    ["Keep soil covered", "Mulch or cover crops year-round."],
+    ["Avoid compacting wet soil", "Use paths and boards when working beds."]
+  ]},
+  { title: "Compost systems",
+    note: "Aim for about 3 parts browns (dry leaves, cardboard) to 1 part greens (kitchen scraps, fresh clippings) by volume. Keep it as damp as a wrung-out sponge.",
+    items: [
+    ["Build a 3-bin system or buy a tumbler", "One bin filling, one cooking, one finished."],
+    ["Locate it in a convenient spot", "Close to the garden but away from neighbors’ windows."],
+    ["Stockpile leaves in autumn", "Free browns for the whole year."],
+    ["Make leaf mold", "Pile shredded leaves in a wire cage for 1 to 2 years to make a soil conditioner."],
+    ["Try a worm bin for kitchen scraps", "Handy near the house in a garage or basement."],
+    ["Skip meat, dairy, and pet waste in open piles", "They attract pests and can carry pathogens."],
+    ["Turn hot piles regularly", "A hot pile runs about 130 to 160°F (55 to 70°C)."]
+  ]},
+  { title: "Build soil long term",
+    items: [
+    ["Use cover crops", "Clover, vetch, and winter rye in off-season beds."],
+    ["Get free wood chips", "Local arborists often drop off chips for free."],
+    ["Add biochar or rock dust only if tests suggest", "Not required for most gardens."],
+    ["Practice no-till where possible", "Preserves soil structure and moisture."],
+    ["Rotate crops and add legumes", "Beans and peas help fix nitrogen."]
+  ]}
+]},
+
+{ id: "water", label: "Water",
+  intro: "Homeowners can capture, store, and reuse far more water than renters, which lowers your bills and keeps plants alive in dry spells.",
+  sections: [
+  { title: "Collect rainwater",
+    note: "Rain collection and greywater rules differ widely. Check state and local codes first; some places limit storage volume or require permits.",
+    items: [
+    ["Check local rules", "Look up rainwater harvesting regulations."],
+    ["Install gutters and downspout diverters", "Keep gutters clean and use first-flush diverters."],
+    ["Start with 1 to 2 rain barrels", "One inch of rain on a 1,000 sq ft roof yields roughly 600 gallons."],
+    ["Scale up to IBC totes or a cistern", "Place on a level, stable base."],
+    ["Screen openings and add an overflow", "Prevents mosquitoes and directs excess water away from the foundation."],
+    ["Use for irrigation, not drinking", "Water the soil rather than spraying edible leaves."],
+    ["Consider gravity or a small pump", "Elevate barrels for better pressure."]
+  ]},
+  { title: "Slow, spread, and sink",
+    items: [
+    ["Create a rain garden", "A shallow planted dip that absorbs roof runoff; keep it at least 10 ft from the foundation."],
+    ["Direct downspouts to beds or trees", "Avoid sending water toward the foundation or neighbors."],
+    ["Add swales or berms on slopes", "Help water soak in rather than run off."],
+    ["Use permeable paving", "Gravel or permeable pavers instead of concrete."],
+    ["Mulch deeply", "3 to 4 in of mulch holds moisture."]
+  ]},
+  { title: "Efficient irrigation and reuse",
+    items: [
+    ["Install drip irrigation and a timer", "Water deeply in the morning."],
+    ["Add a rain sensor or soil moisture sensor", "Avoids overwatering."],
+    ["Fix leaks", "Check taps, hoses, and toilets."],
+    ["Consider a laundry-to-landscape greywater system", "Only if legal and with a permit where required; use plant-friendly detergents."],
+    ["Never store greywater", "Use it promptly and keep it away from edible parts of plants."],
+    ["Replace thirsty lawn with drought-tolerant plantings", "Cuts outdoor water use significantly."]
+  ]}
+]},
+
+{ id: "energy", label: "Home energy",
+  intro: "Your house is your biggest homestead asset. Cut demand first, then switch to efficient or renewable supply.",
+  sections: [
+  { title: "Cut demand first",
+    items: [
+    ["Get a home energy audit", "Many utilities offer free or discounted ones, often including a blower-door test."],
+    ["Air seal", "Attic hatches, rim joists, plumbing and wiring penetrations, windows, and doors."],
+    ["Add insulation", "Attic first, then walls and basements or crawlspaces where practical."],
+    ["Upgrade to LED lighting", "Quick, cheap payback."],
+    ["Use smart or programmable thermostats", "Set back when away or asleep."],
+    ["Add window treatments", "Insulating curtains, exterior shade, and storm windows."],
+    ["Check for incentives", "Look up current utility rebates and tax credits before buying."]
+  ]},
+  { title: "Efficient systems",
+    items: [
+    ["Consider a heat pump for heating and cooling", "Very efficient in most climates; get quotes from multiple installers."],
+    ["Consider a heat pump water heater", "Uses a fraction of the energy of resistance heaters."],
+    ["Replace old appliances as they fail", "Choose efficient models."],
+    ["Flush water heater yearly", "Follow the manufacturer’s guidance."],
+    ["Change HVAC filters", "Check monthly; replace every 1 to 3 months."],
+    ["Dry laundry on a line or rack", "Cuts dryer use."]
+  ]},
+  { title: "Generate your own",
+    items: [
+    ["Check roof condition and shading", "Roofs near end of life should be replaced before solar."],
+    ["Get several solar quotes", "Compare cost per watt, warranties, and installer reviews."],
+    ["Understand net metering and utility rules", "Policies vary and change."],
+    ["Consider battery backup", "Useful for outages but adds cost."],
+    ["Try a solar water heater or solar oven", "Low-tech options for sunny regions."],
+    ["Use passive solar", "Open south-facing windows in winter, shade them in summer."],
+    ["Hire licensed electricians", "Do not DIY service panel or grid-tie wiring."]
+  ]}
+]},
+
+{ id: "animals", label: "Animals & bees",
+  intro: "A yard makes animals possible, but zoning, neighbors, and your own schedule decide what works.",
+  sections: [
+  { title: "Before you commit",
+    items: [
+    ["Read local animal ordinances", "Check limits on numbers, species, setbacks from property lines and neighbors’ homes, and permits."],
+    ["Check HOA covenants and deed restrictions", "They can be stricter than city rules."],
+    ["Talk to adjacent neighbors", "A few eggs go a long way."],
+    ["Plan for care when away", "Line up a trusted sitter."],
+    ["Check insurance", "Ask whether animals or hives affect your homeowner’s policy."],
+    ["Find a vet", "Look for one who treats poultry or small livestock."]
+  ]},
+  { title: "Hens and ducks",
+    note: "Choose hens only; roosters are noisy and often banned. Hens usually start laying at 4 to 6 months.",
+    items: [
+    ["Start with 3 to 6 hens", "Chickens need company."],
+    ["Allow space", "About 3 to 4 sq ft per bird in the coop and 10 sq ft per bird in the run."],
+    ["Use ½-inch hardware cloth", "Not chicken wire; bury or skirt it against diggers."],
+    ["Lock the coop every night", "Raccoons, foxes, and hawks are common predators."],
+    ["Provide nest boxes, roosts, and ventilation", "One nest box per 3 to 4 hens."],
+    ["Feed layer feed and fresh water", "Offer oyster shell and grit."],
+    ["Consider ducks if you have wet areas", "They’re quieter than chickens but messier and need water to splash in."],
+    ["Practice hygiene", "Wash hands after handling birds or eggs."],
+    ["Use manure in compost", "Age before applying to food beds."]
+  ]},
+  { title: "Rabbits, quail, and others",
+    items: [
+    ["Check local classification", "Some places treat rabbits or quail as livestock."],
+    ["Provide shade and ventilation", "Rabbits are heat-sensitive above about 85°F (29°C)."],
+    ["Use their manure", "Rabbit manure is a gentle, ready-to-use fertilizer."],
+    ["Plan end-of-life decisions", "Decide ahead of time whether animals are pets, producers, or both."],
+    ["Skip goats and larger livestock unless zoning clearly allows", "They need more space and constant care."]
+  ]},
+  { title: "Bees and pollinators",
+    items: [
+    ["Check beekeeping rules and registration", "Some cities set distance and fencing requirements."],
+    ["Take a course and find a mentor", "Join a local club."],
+    ["Provide water and a flyway barrier", "A hedge or fence directs bees up and away from neighbors."],
+    ["Plant for pollinators", "Bloom from early spring to late fall."],
+    ["Add bee hotels for native bees", "A low-effort alternative."],
+    ["Avoid pesticides on blooming plants", "Never use systemic neonicotinoids."]
+  ]}
+]},
+
+{ id: "kitchen", label: "Kitchen & pantry",
+  intro: "A homeowner can dedicate real space to storing and processing food. Make it easy to use what you grow.",
+  sections: [
+  { title: "Set up your space",
+    items: [
+    ["Dedicate pantry shelving", "Use basement shelves, a closet, or a garage cabinet with stable temperatures."],
+    ["Add a chest freezer", "Cheaper per cubic foot than an upright; keep it at 0°F (-18°C)."],
+    ["Buy a pressure canner and a water-bath canner", "Use gauges that are tested yearly."],
+    ["Get a dehydrator", "For herbs, fruit, and tomatoes."],
+    ["Stock fermentation gear", "Crocks, weights, and airlocks."],
+    ["Consider a root cellar", "Aim for 32 to 40°F (0 to 4°C) and high humidity (85 to 95%); a cool basement corner can work."]
+  ]},
+  { title: "Preserve the harvest",
+    note: "Use current, tested recipes (for example, from the National Center for Home Food Preservation). Never alter canning times, jar sizes, or acidity.",
+    items: [
+    ["Freeze", "Blanch vegetables, flash-freeze, and bag."],
+    ["Dry and dehydrate", "Store in airtight containers away from light."],
+    ["Water-bath can high-acid foods", "Jams, fruit, and pickles with proper acidity."],
+    ["Pressure can low-acid foods", "Vegetables, beans, meat, and stock."],
+    ["Adjust for altitude", "Processing times and pressures change above 1,000 ft."],
+    ["Ferment vegetables", "Sauerkraut at about 2% salt by weight, kept under brine."],
+    ["Store roots and squash properly", "Cool, dark, ventilated, and checked often."],
+    ["Label with contents and date", "First in, first out."]
+  ]},
+  { title: "Cook and stock",
+    items: [
+    ["Buy staples in bulk", "Rice, oats, flour, beans, and lentils in sealed containers."],
+    ["Bake bread, make yogurt, and cook beans", "Cheaper and healthier than store-bought."],
+    ["Make stock from scraps", "Freeze trimmings and bones."],
+    ["Plan meals around the garden", "Check what is ripe first."],
+    ["Share the surplus", "Give extra to neighbors or food banks."],
+    ["Track waste", "Note what gets thrown out and adjust your planting."]
+  ]}
+]},
+
+{ id: "rules", label: "Rules & budget",
+  intro: "Owning means you’re responsible for permits, taxes, and insurance. Good planning here avoids expensive surprises.",
+  sections: [
+  { title: "Rules and permits",
+    items: [
+    ["Check zoning and setbacks", "Limits on structures, animals, and front-yard use."],
+    ["Check permits for structures", "Sheds, greenhouses, coops, fences, and retaining walls may need approval."],
+    ["Know easements and utility lines", "Don’t build or plant over them."],
+    ["Check rules on selling food", "Cottage food, egg, and honey rules differ."],
+    ["Pull permits for plumbing and electrical work", "Hire licensed trades when required."],
+    ["Check HOA or deed restrictions", "Fences, signs, visible structures, and clotheslines."],
+    ["Review insurance", "Report solar, outbuildings, and animals; ask about liability."]
+  ]},
+  { title: "Be a good neighbor",
+    items: [
+    ["Tell neighbors your plans", "Offer a share of the harvest."],
+    ["Keep things tidy", "Manage compost, coop, and mulch piles."],
+    ["Control noise and smells", "Place coops and bins away from shared boundaries."],
+    ["Keep plants within your lot", "Prune overhanging trees and vines."],
+    ["Respond quickly to concerns", "Fix problems early."]
+  ]},
+  { title: "Budget and value",
+    items: [
+    ["Set a yearly budget", "Divide among beds, soil, trees, animals, and house projects."],
+    ["Prioritize high-payback projects", "Air sealing, perennials, and rain collection often return the most."],
+    ["Reuse and scavenge", "Free wood chips, pallets, bricks, and secondhand tools."],
+    ["Track costs and savings", "Compare to grocery and utility bills."],
+    ["Think about resale", "Neat, well-designed gardens help; extensive animal setups may not suit all buyers."],
+    ["Take a local class", "Master gardener, canning, or beekeeping courses."]
+  ]}
+]},
+
+{ id: "resilience", label: "Resilience & upkeep",
+  intro: "A homestead is only resilient if the house and its systems are maintained and you’re ready for outages or disruptions.",
+  sections: [
+  { title: "Emergency reserves",
+    items: [
+    ["Store water", "At least 1 gallon (4 L) per person per day for 3 days; two weeks is better."],
+    ["Build a two-week pantry", "Foods you already eat, plus a manual can opener."],
+    ["Know how to purify water", "Filter, tablets, or boiling."],
+    ["Stock medications and first aid", "Keep a rotating one-week supply of prescriptions."],
+    ["Write an emergency plan", "Meeting points, contacts, and who checks on whom."],
+    ["Know where your shutoffs are", "Water main, gas, and electrical panel; label them."]
+  ]},
+  { title: "Backup power and heat",
+    items: [
+    ["Install battery or solar backup, or buy a portable generator", "Size it for essentials such as the fridge, the furnace fan, and lights."],
+    ["Run generators outdoors only", "At least 20 ft from the house, away from windows and doors."],
+    ["Use a transfer switch installed by an electrician", "Never backfeed through an outlet."],
+    ["Install CO and smoke alarms", "Test monthly; replace according to manufacturer dates."],
+    ["Have a safe backup heat source", "Wood stove with a swept chimney, or a CO-safe vented heater."],
+    ["Keep fire extinguishers", "In the kitchen, garage, and workshop."]
+  ]},
+  { title: "Home maintenance",
+    items: [
+    ["Clean gutters", "Twice a year, or more with many trees."],
+    ["Inspect the roof", "After storms and each season."],
+    ["Test the sump pump", "Before wet seasons."],
+    ["Clean the dryer vent", "Reduces fire risk."],
+    ["Service HVAC annually", "And change filters regularly."],
+    ["Have the chimney inspected and swept", "Before heating season if you burn wood."],
+    ["Check for leaks", "Under sinks, around the water heater, and in the attic."],
+    ["Keep a basic toolkit and learn repairs", "Drill, level, wrenches, caulk, and a multimeter."]
+  ]}
+]},
+
+{ id: "seasons", label: "Seasons",
+  intro: "These checklists follow the season rather than the calendar month, so they work in any hemisphere. Adjust timing to your frost dates.",
+  sections: [
+  { title: "Late winter",
+    items: [
+    ["Order seeds and plan crop rotation", "Sketch beds and map where each crop goes."],
+    ["Prune fruit trees and berries", "While dormant, and before buds swell."],
+    ["Start slow seeds indoors", "Onions, leeks, peppers, and tomatoes 6 to 8 weeks before last frost."],
+    ["Repair and sharpen tools", "Fix beds, fences, and trellises."],
+    ["Plant bare-root trees and shrubs", "As soon as the soil is workable."]
+  ]},
+  { title: "Spring",
+    items: [
+    ["Top up beds with compost", "Rake smooth and mulch."],
+    ["Sow cool crops directly", "Peas, radishes, lettuce, spinach, and carrots."],
+    ["Harden off and plant warm crops after frost", "Tomatoes, peppers, squash, and beans."],
+    ["Set up irrigation and rain barrels", "Check for leaks and winter damage."],
+    ["Inspect hives and coop", "Clean bedding and repair predator-proofing."],
+    ["Clean gutters and check the roof", "After winter storms."]
+  ]},
+  { title: "Summer",
+    items: [
+    ["Water deeply and mulch", "Early morning is best."],
+    ["Harvest often", "Pick beans, zucchini, and cucumbers young."],
+    ["Preserve surplus", "Freeze, can, dry, and ferment."],
+    ["Sow fall crops", "Kale, carrots, beets, and broccoli."],
+    ["Monitor pests and disease", "Remove problems early."],
+    ["Provide shade and water for animals", "Check them during heat waves."]
+  ]},
+  { title: "Fall",
+    items: [
+    ["Plant garlic and spring bulbs", "Garlic goes in roughly 4 to 6 weeks before the ground freezes."],
+    ["Collect leaves", "Shred for compost, mulch, and leaf mold."],
+    ["Sow cover crops", "In emptied beds."],
+    ["Save seeds", "Dry and label."],
+    ["Plant trees and shrubs", "Fall planting lets roots establish."],
+    ["Winterize irrigation and hoses", "Drain lines and store barrels or leave open to prevent cracking."],
+    ["Service the heating system", "Before the first cold snap."]
+  ]},
+  { title: "Winter",
+    items: [
+    ["Protect tender plants", "Use row cover, mulch, and cold frames."],
+    ["Check stored food", "Remove anything spoiling."],
+    ["Keep animals’ water from freezing", "Use heated bases or refresh often."],
+    ["Check the house for drafts and ice dams", "Fix issues early."],
+    ["Review your journal and plan", "Note what worked and set next year’s projects."],
+    ["Take a class or build something", "Make trellises, benches, and coop upgrades indoors."]
+  ]}
+]}
+];
+
+var STORE_KEY = "urban-homestead-homeowner-guide-v1";
+var checked = {};
+try { checked = JSON.parse(localStorage.getItem(STORE_KEY) || "{}") || {}; } catch (e) { checked = {}; }
+function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify(checked)); } catch (e) {} }
+
+var tabsEl = document.getElementById("tabs");
+var panelsEl = document.getElementById("panels");
+var CHECK = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8"/></svg>';
+
+TABS.forEach(function (t, ti) {
+  t.total = 0;
+  var b = document.createElement("button");
+  b.className = "tab"; b.type = "button"; b.setAttribute("role", "tab");
+  b.id = "tab-" + t.id; b.setAttribute("aria-controls", "panel-" + t.id);
+  b.innerHTML = t.label + " <small></small>";
+  b.addEventListener("click", function () { location.hash = t.id; });
+  tabsEl.appendChild(b);
+
+  var p = document.createElement("section");
+  p.className = "panel"; p.id = "panel-" + t.id; p.hidden = true;
+  p.setAttribute("role", "tabpanel"); p.setAttribute("aria-labelledby", "tab-" + t.id);
+  var h = '<h2>' + t.label + '</h2><p class="intro">' + t.intro + '</p>';
+  t.sections.forEach(function (s, si) {
+    h += '<div class="sec"><div class="sec-head"><h3>' + s.title + '</h3><span class="count"></span></div>';
+    if (s.note) h += '<p class="note">' + s.note + '</p>';
+    h += '<ul class="list">';
+    s.items.forEach(function (it, ii) {
+      var id = t.id + "-" + si + "-" + ii; t.total++;
+      h += '<li class="item"><label><input type="checkbox" data-id="' + id + '"><span class="box">' + CHECK + '</span><span class="txt"><b>' + it[0] + '</b>' + (it[1] ? '<span>' + it[1] + '</span>' : '') + '</span></label></li>';
+    });
+    h += '</ul></div>';
+  });
+  h += '<div class="panel-foot"><button type="button" class="clear" data-clear="' + t.id + '">Clear this tab</button></div>';
+  p.innerHTML = h;
+  panelsEl.appendChild(p);
+});
+
+panelsEl.querySelectorAll("input[type=checkbox]").forEach(function (cb) {
+  cb.checked = !!checked[cb.dataset.id];
+  cb.addEventListener("change", function () {
+    if (cb.checked) checked[cb.dataset.id] = 1; else delete checked[cb.dataset.id];
+    save(); updateProgress();
+  });
+});
+
+panelsEl.querySelectorAll(".clear").forEach(function (btn) {
+  var timer;
+  function reset() { btn.classList.remove("armed"); btn.textContent = "Clear this tab"; }
+  btn.addEventListener("click", function () {
+    if (!btn.classList.contains("armed")) {
+      btn.classList.add("armed"); btn.textContent = "Tap again to clear";
+      timer = setTimeout(reset, 3000); return;
+    }
+    clearTimeout(timer);
+    var id = btn.dataset.clear;
+    Object.keys(checked).forEach(function (k) { if (k.indexOf(id + "-") === 0) delete checked[k]; });
+    panelsEl.querySelectorAll("#panel-" + id + " input").forEach(function (c) { c.checked = false; });
+    save(); updateProgress(); reset();
+  });
+});
+
+function updateProgress() {
+  var all = 0, done = 0;
+  TABS.forEach(function (t) {
+    var d = 0;
+    panelsEl.querySelectorAll("#panel-" + t.id + " input").forEach(function (c) { if (c.checked) d++; });
+    var btn = document.getElementById("tab-" + t.id);
+    btn.querySelector("small").textContent = d + "/" + t.total;
+    btn.classList.toggle("done", d === t.total);
+    all += t.total; done += d;
+  });
+  panelsEl.querySelectorAll(".sec").forEach(function (s) {
+    var inputs = s.querySelectorAll("input"), n = 0;
+    inputs.forEach(function (c) { if (c.checked) n++; });
+    s.querySelector(".count").textContent = n + " of " + inputs.length;
+    s.classList.toggle("complete", n === inputs.length);
+  });
+  var pct = all ? Math.round(done / all * 100) : 0;
+  document.getElementById("overallFill").style.width = pct + "%";
+  document.getElementById("overallText").textContent = done + " of " + all;
+  document.querySelector(".bar").setAttribute("aria-valuenow", pct);
+}
+
+function show(id, fromUser) {
+  if (!TABS.some(function (t) { return t.id === id; })) id = TABS[0].id;
+  TABS.forEach(function (t) {
+    var on = t.id === id;
+    var b = document.getElementById("tab-" + t.id);
+    b.setAttribute("aria-selected", on ? "true" : "false");
+    b.tabIndex = on ? 0 : -1;
+    document.getElementById("panel-" + t.id).hidden = !on;
+    if (on) tabsEl.scrollTo({ left: b.offsetLeft - (tabsEl.clientWidth - b.offsetWidth) / 2, behavior: "auto" });
+  });
+  if (fromUser) {
+    var top = document.querySelector(".tabbar").offsetTop;
+    if (window.scrollY > top) window.scrollTo(0, top);
+  }
+}
+window.addEventListener("hashchange", function () { show(location.hash.slice(1), true); });
+
+tabsEl.addEventListener("keydown", function (e) {
+  var ids = TABS.map(function (t) { return t.id; });
+  var cur = ids.indexOf(location.hash.slice(1)); if (cur < 0) cur = 0;
+  var next = null;
+  if (e.key === "ArrowRight") next = (cur + 1) % ids.length;
+  if (e.key === "ArrowLeft") next = (cur - 1 + ids.length) % ids.length;
+  if (e.key === "Home") next = 0;
+  if (e.key === "End") next = ids.length - 1;
+  if (next !== null) { e.preventDefault(); location.hash = ids[next]; document.getElementById("tab-" + ids[next]).focus(); }
+});
+
+updateProgress();
+show(location.hash.slice(1), false);
+</script>
+</body>
+</html>

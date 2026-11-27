@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Urban Homestead Guides</title>
+<style>
+:root { --bg:#F2F4EE; --ink:#1D2A22; --muted:#55645A; --line:#D3DACB; --beet:#9C2850; color-scheme: light dark; }
+@media (prefers-color-scheme: dark) { :root { --bg:#121A15; --ink:#E6EBE2; --muted:#9DAA9F; --line:#2B382F; --beet:#E0709A; } }
+body { margin:0; background:var(--bg); color:var(--ink); font:17px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+main { max-width:640px; margin:0 auto; padding:56px 20px; }
+h1 { font-size:clamp(2rem,8vw,3rem); line-height:1.05; letter-spacing:-.02em; margin:0 0 12px; }
+p { color:var(--muted); }
+a.choice { display:block; padding:18px 0; border-top:1px solid var(--line); color:var(--ink); text-decoration:none; }
+a.choice:last-of-type { border-bottom:1px solid var(--line); }
+a.choice b { display:block; font-size:1.2rem; color:var(--beet); }
+a.choice:hover b, a.choice:focus-visible b { text-decoration:underline; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Urban Homestead Guides</h1>
+  <p>Interactive checklists for growing food, saving resources, and building resilience in the city. Pick the one that fits your living situation.</p>
+  <a class="choice" href="apartment/"><b>Apartment and rental edition</b>Windowsills, balconies, containers, and community plots.</a>
+  <a class="choice" href="homeowner/"><b>Homeowner edition</b>Yard, orchard, house upgrades, animals, and long-term planning.</a>
+</main>
+</body>
+</html>
